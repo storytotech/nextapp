@@ -20,8 +20,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
+  team,
 }: Readonly<{
   children: React.ReactNode;
+  team?: React.ReactNode;
 }>) {
   return (
     <html lang="en">
@@ -166,6 +168,7 @@ export default function RootLayout({
             </div>
           </nav>
         </header>
+        {team}
         {children}
       </body>
     </html>

@@ -2,7 +2,7 @@ import React from 'react'
 
 function page() {
   return (
-    <div>name .jsx page</div>
+    <div>user dashboard</div>
   )
 }
 

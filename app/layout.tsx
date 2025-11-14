@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+// @ts-ignore: side-effect import of global CSS without explicit type declarations
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,6 +28,144 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <header
+          style={{
+            width: "100%",
+            background: "linear-gradient(90deg,#0f172a 0%, rgba(15,23,42,0.85) 40%, rgba(7,89,133,0.6) 100%)",
+            color: "white",
+            boxShadow: "0 6px 24px rgba(2,6,23,0.4)",
+            backdropFilter: "saturate(150%) blur(6px)",
+          }}
+        >
+          <nav
+            aria-label="Main navigation"
+            style={{
+              maxWidth: 1100,
+              margin: "0 auto",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 20,
+              padding: "14px 20px",
+            }}
+          >
+            <a
+              href="/"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+                textDecoration: "none",
+                color: "inherit",
+              }}
+            >
+              <div
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 10,
+                  background:
+                    "linear-gradient(135deg,var(--geist-accent, #7c3aed) 0%, #06b6d4 100%)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontFamily: "var(--font-geist-mono, ui-monospace, monospace)",
+                  fontWeight: 700,
+                  color: "white",
+                  boxShadow: "0 6px 18px rgba(12,18,40,0.5)",
+                }}
+              >
+                M
+              </div>
+
+              <div style={{ lineHeight: 1 }}>
+                <div
+                  style={{
+                    fontFamily: "var(--font-geist-sans, system-ui, sans-serif)",
+                    fontWeight: 700,
+                    fontSize: 16,
+                  }}
+                >
+                  MyNextApp
+                </div>
+                <div style={{ fontSize: 12, opacity: 0.85 }}>Built with Next.js</div>
+              </div>
+            </a>
+
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 14,
+                flexWrap: "wrap",
+              }}
+            >
+              <a
+                href="/"
+                style={{
+                  color: "rgba(255,255,255,0.9)",
+                  textDecoration: "none",
+                  padding: "8px 10px",
+                  borderRadius: 8,
+                  fontFamily: "var(--font-geist-sans, system-ui, sans-serif)",
+                  transition: "background .18s, transform .12s",
+                }}
+              >
+                Home
+              </a>
+              <a
+                href="/about"
+                style={{
+                  color: "rgba(255,255,255,0.9)",
+                  textDecoration: "none",
+                  padding: "8px 10px",
+                  borderRadius: 8,
+                }}
+              >
+                About
+              </a>
+              <a
+                href="/projects"
+                style={{
+                  color: "rgba(255,255,255,0.9)",
+                  textDecoration: "none",
+                  padding: "8px 10px",
+                  borderRadius: 8,
+                }}
+              >
+                Projects
+              </a>
+              <a
+                href="/blog"
+                style={{
+                  color: "rgba(255,255,255,0.9)",
+                  textDecoration: "none",
+                  padding: "8px 10px",
+                  borderRadius: 8,
+                }}
+              >
+                Blog
+              </a>
+
+              <a
+                href="/contact"
+                style={{
+                  display: "inline-block",
+                  background:
+                    "linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06))",
+                  color: "white",
+                  padding: "8px 14px",
+                  borderRadius: 10,
+                  textDecoration: "none",
+                  boxShadow: "0 6px 18px rgba(2,6,23,0.35)",
+                  fontWeight: 600,
+                }}
+              >
+                Contact
+              </a>
+            </div>
+          </nav>
+        </header>
         {children}
       </body>
     </html>
